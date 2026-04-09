@@ -2,34 +2,30 @@ package main
 
 import (
 	"fmt"
-	//"strings"
-	//"bufio"
 	"os"
 )
 
-func main(){
+func main() {
+
 	file, err := os.OpenFile("input.txt", os.O_CREATE|os.O_RDWR, 0644)
 	if err != nil {
-		fmt.Println("Error opening file")
-		return
+		fmt.Println("error opening the file")
 	}
-
 	defer file.Close()
 
-	newText := "many people are there looking for who to help them but our help comes from the Lord"
-	_, err = file.WriteString(newText)
+	_, err = file.WriteString("Jesus  is the king!")
 	if err != nil {
-		fmt.Println("Error writing to file")
+		fmt.Println("error writing string")
 	}
-
 	content, err := os.ReadFile("input.txt")
 	if err != nil {
-		fmt.Println("Error reading file")
-		return
+		fmt.Println("error reading file")
 	}
 
-	err = os.WriteFile(os.Args[1], content, 0644)
+	err = os.WriteFile("output.txt", content, 0644)
 	if err != nil {
-		fmt.Println("Error writing output file")
+		fmt.Println("error writing into the file")
 	}
+	fmt.Println("successfully writen in the output.txt")
+
 }
