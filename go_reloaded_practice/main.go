@@ -3,27 +3,48 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 	//"strings"
 )
 
-func main(){
+func main() {
 	if len(os.Args) != 2 {
-		fmt.Println("No file found")
-		return
+		fmt.Println("error")
 	}
-
-	data, err := os.ReadFile(os.Args[1])
+	content, err := os.ReadFile(os.Args[1])
 	if err != nil {
-		fmt.Println(err)
+		fmt.Println("error reading the file")
 	}
 
-	praise := string(data)
-	fmt.Println(praise)
+	apple := string(content)
+	group := strings.Fields(apple)
+
+	group[len(group)-1] = strings.ToUpper(group[len(group)-1])
+	fmt.Println(strings.Join(group, " "))
+
+	//fmt.Println(strings.ToUpper(group[0]) + " " + strings.ToLower(strings.Join(group[1:], " ")))
+	//fmt.Println(strings.ToLower(group[])
+
+	//word := strings.ToUpper(string(apple[:5])) + strings.ToLower(apple[1:])
+
+	//fmt.Println(apple)
+	//fmt.Println(word)
 }
 
+// func main(){
+// 	if len(os.Args) != 2 {
+// 		fmt.Println("No file found")
+// 		return
+// 	}
 
+// 	data, err := os.ReadFile(os.Args[1])
+// 	if err != nil {
+// 		fmt.Println(err)
+// 	}
 
-
+// 	praise := string(data)
+// 	fmt.Println(praise)
+// }
 
 // func main() {
 // 	if len(os.Args) != 3 {
