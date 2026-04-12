@@ -29,3 +29,44 @@ func main() {
 	fmt.Println("successfully writen in the output.txt")
 
 }
+
+
+// hex and bin - go reloaded
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+func main() {
+	name := "Simply add 42 (hex) and 10 (bin) and you will see the result is 68."
+
+	slice := strings.Fields(name)
+
+	for i := 0; i < len(slice); i++ {
+		if slice[i] == "(hex)" {
+			number, err := strconv.ParseInt(slice[i-1], 16, 64)
+			if err != nil {
+				fmt.Println("error converting to base 16")
+				return
+			}
+			slice[i-1] = strconv.FormatInt(number, 10)
+			slice = append(slice[:i], slice[i+1:]...)
+		}
+		if slice[i] == "(bin)" {
+			number1, err := strconv.ParseInt(slice[i-1], 2, 64)
+			if err != nil {
+				fmt.Println("error converting to base 2")
+				return
+			}
+			slice[i-1] = strconv.FormatInt(number1, 10)
+			slice = append(slice[:i], slice[i+1:]...)
+		}
+
+	}
+
+	fmt.Println(strings.Join(slice, " "))
+}
+
