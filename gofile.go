@@ -70,3 +70,83 @@ func main() {
 	fmt.Println(strings.Join(slice, " "))
 }
 
+
+//// practice for ASCII Art
+package main
+
+import (
+	"fmt"
+)
+
+func drawFace() {
+	fmt.Println(`
+	
+	 _______
+	| 0   0 |  
+	|   ^   |
+	|  <=>  |
+	|_______|
+	
+	this is a beautiful face
+	`)
+}
+
+func name() {
+	fmt.Println(`
+	___   ____
+	   | |    | \ |
+	   | |    |  \|
+	___| |____|   |
+
+	the above is my name
+	`)
+}
+
+func house() {
+	fmt.Println(`
+	      _______________
+	    / \              \
+	   /   \              \
+	  /_____\______________\
+	   |   |               |
+	   |   |       ___     |            
+	   |   |      |   |    |
+	   |___|______|   |____|
+	   this is a house
+
+
+	`)
+}
+
+func main() {
+	var choice string
+	for {
+
+		fmt.Println("please enter the desired output")
+		fmt.Scanln(&choice)
+		if choice == "exit" {
+			fmt.Println("goodbye dear")
+			return
+		}
+
+		if choice == "1" {
+			drawFace()
+			fmt.Println("please what else can i do for you")
+
+		} else if choice == "2" {
+			house()
+			fmt.Println("please what  else can i do for you")
+
+		} else if choice == "3" {
+			name()
+			fmt.Println("please what else can i do for you")
+		} else {
+			fmt.Println("invalid input")
+			fmt.Println("please choose between 1-3 for a real result")
+
+		}
+		continue
+	}
+
+}
+
