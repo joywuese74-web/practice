@@ -276,3 +276,59 @@ func main(){
 	}
 		fmt.Println("value not found")
 }
+
+
+//Exercise 3: Line Splitter
+
+You are now simulating how a banner file works.
+
+Input File (sample.txt): Hello World Go
+
+🎯 Your Task
+
+Write a program that:
+
+Reads the file Splits it into lines Prints each line with its index
+
+✅ Expected Output 0: Hello 1: World 2: Go
+
+🔒 Requirements Use: strings.Split(string(data), "\n") Handle empty lines properly Use slice indexing
+
+💡 Hint lines := strings.Split(string(data), "\n")
+
+for i, line := range lines { fmt.Println(i, line) }
+
+answer:=
+
+package main
+import(
+	"fmt"
+	"os"
+	"strings"
+)
+
+func main(){
+	if len(os.Args)!=2 {
+		fmt.Println("length is  not enough")
+		return
+	}
+
+	content, err:= os.ReadFile(os.Args[1])
+	if err!=nil{
+		fmt.Println("error reading file")
+	}
+
+	word:= strings.TrimSpace(string(content))
+	split:=strings.Split(word, " ")
+
+	for i, line:= range split {
+		if line == " " || line== "\n"{
+			continue
+		}
+	fmt.Println( i, string(line))
+
+	}
+
+}
+
+
