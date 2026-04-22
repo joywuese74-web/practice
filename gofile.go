@@ -331,4 +331,64 @@ func main(){
 
 }
 
+//Exercise 1: CLI String Analyzer
 
+Write a program that:
+
+Input: go run . "Hello123"
+
+Output: Length: 8
+
+Letters: 5 Digits: 3 First char: H Last char: 3
+
+🔒 Rules (Important) Use os.Args Use a for range loop Detect: Letters (a-z, A-Z) Digits (0-9) Handle error: No argument provided
+
+
+answer
+
+package main
+
+import (
+	"fmt"
+	"os"
+	//"os"
+	//"strings"
+	"unicode"
+)
+
+func main(){
+
+	if len(os.Args)!=2{
+		fmt.Println("the number of agument must be 2")
+	}
+
+	
+
+	
+	input:= os.Args[1]
+	
+
+	slice:= []rune(input)
+	//fmt.Println(slice)
+
+	count:=0
+	numbers:=0
+
+	for _, char:= range slice{
+		if unicode.IsDigit(char){
+			count++
+		}
+
+		if unicode.IsLetter(char){
+			numbers++
+		}
+	}
+	fmt.Println("the length of the input is :", len(slice))
+	fmt.Println("the first char is :", string(slice[0] ))
+	fmt.Println("the last char is :", string(slice[len(slice)-1] ))
+	fmt.Println("the number of digits:", count)
+	fmt.Println("the number of letters:", numbers)
+	
+
+}
+	
