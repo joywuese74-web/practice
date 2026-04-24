@@ -391,4 +391,44 @@ func main(){
 	
 
 }
+
+// for AsciiArt
+package main
+
+import (
+	"fmt"
+	"os"
+	"strings"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		fmt.Println("please let the length be 2")
+		return
+	}
+	input := os.Args[1]
+
+	content, err := os.ReadFile("standard")
+	if err != nil {
+		fmt.Println("error reading the file")
+	}
+	bannerFiles := strings.Split(string(content), "\n")
+
+	cleaned_input := strings.Split(input, "\\n")
+
+	var result []string
+
+	for _, singleWords := range cleaned_input {
+		for i := 0; i < 8; i++ {
+			for _, char := range singleWords {
+				start := (int(char)-' ')*9 + 1
+				result = bannerFiles[start : start+8]
+				fmt.Print(result[i])
+			}
+			fmt.Println()
+		}
+	}
+
+}
+
 	
