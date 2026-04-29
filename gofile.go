@@ -603,4 +603,37 @@ func ValidInput(input string) error {
 	}
 	return nil
 }
+
+
+func main(){
+	if len(os.Args) !=2{
+		return
+	}
+
+	if os.Args[1]==" "{
+		return
+	}
+
+	input:=os.Args[1]
+
+	input= strings.ReplaceAll(input, `\n`, "\n")
+
+	 err := ValidInput(input)
+	 if err!=nil{
+		fmt.Println("error", err)
+		return
+	 }
+
+	 charMap, err := LoadBanner("standard.txt")
+	 if err !=nil{
+		fmt.Println("error, return")
+	 }
+
+	 render:= RenderText(input, charMap) 
+
+	 for _, line := range render{
+		fmt.Print(line + "\n")
+	 }
+
+}
 	
