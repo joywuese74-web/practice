@@ -496,4 +496,111 @@ return finalResult
 
 }
 
+
+// for Ascii
+package main
+
+import (
+	"fmt"
+	"strings"
+	"os"
+)
+func LoadBanner(filename string) (map[rune][]string, error){
+	content, err:= os.ReadFile(filename)
+	if err!=nil{
+		return nil, fmt.Errorf("error occured while reading file %q : %w", filename, err)
+
+	}
+	banner:= strings.ReplaceAll(string(content), "\r\n", "\n")
+	bannerFile:= strings.Split(banner, "\n")
+
+
+	maps:= make(map[rune][]string)
+
+	for i:=0; i<95; i++{
+		start:= i*9
+		if start + 8 >= len(bannerFile){
+			break
+		}
+		ch:= rune(32+i)
+
+		maps[ch]= bannerFile[start+1:start+9]
+	}
+	return maps, nil
+}
+
+
+func RenderLine(Line string, charMap map[rune][]string) []string {
+	row := make([]string, 8)
+
+	for i := 0; i < 8; i++ {
+		line := ""
+		for _, char := range Line {
+			line += charMap[char][i]
+		}
+		row[i] = line
+	}
+	return row
+}
+
+func RenderText(input string, charMap map[rune][]string) []string {
+	if input == "" {
+		return []string{}
+	}
+	cleaned := strings.ReplaceAll(input, `\n`, "\r\n")
+	wordies := strings.ReplaceAll(cleaned, "\r\n", "\n")
+	words := strings.Split(wordies, "\n")
+
+	var result []string
+
+	for _, word := range words {
+		if word == "" {
+			result = append(result, "")
+			continue
+
+		}
+		rows := RenderLine(word, charMap)
+		result = append(result, rows...)
+	}
+	return result
+
+}
+
+// func ValidateInput(input string) ([]string, error) {
+// 	if input == "" {
+// 		return nil, fmt.Errorf("input is empty and this not correct")
+// 	}
+// 	for i, word := range input {
+// 		if word == '\n' {
+// 			continue
+// 		}
+
+// 		if word < ' ' || word > '~' {
+// 			return nil, fmt.Errorf("unsupported character %q; %d", word, i)
+// 		}
+// 	}
+// 	return []string{input}, nil
+// }
+
+// //another method of different function signature
+
+func ValidInput(input string) error {
+	if input == "" {
+		return nil
+	}
+	if input == " " {
+		return nil
+	}
+
+	for i, word := range input {
+		if word == '\n' {
+			continue
+		}
+
+		if word < 32 || word > 126 {
+			return fmt.Errorf("not acceptable%q :%d", word, i)
+		}
+	}
+	return nil
+}
 	
