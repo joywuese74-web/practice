@@ -1,0 +1,97 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+func drawFace() {
+	fmt.Println(`
+    _________
+   |  0   0  |
+   |    ^    |
+   |   <==>  |
+   |_________|
+
+   this face looks like Ogbange
+	`)
+}
+
+func drawHouse() {
+	fmt.Println(`
+     ______________________
+    /\                     \
+   /  \                     \
+  /____\_____________________\
+   |    |                    |
+   |	|         ___        |
+   |    |        |   |       |
+   |____|________|___|_______|
+
+   this is a house
+	`)
+}
+
+func drawName() {
+	fmt.Println(`
+	_
+   | |
+   | |          ___________   __          __   ___________ 
+   | |         | |       | |  \ \        / /  | __________|
+   | |         | |       | |   \ \      / /   | |_________
+   | |         | |       | |    \ \    / /    | |_________|
+   | |________ | |       | |     \ \  / /     | |_________
+   |__________||_|_______|_|      \_\/_/      |___________|
+	
+	
+	`)
+}
+
+func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+
+	for {
+
+		fmt.Println("hello, please enter your choice")
+
+		fmt.Println(">   enter 1--- for face")
+		fmt.Println(">   enter 2--- for house")
+		fmt.Println(">   enter 3--- for name")
+		fmt.Println(">   enter 4--- to exit program")
+
+		scanner.Scan()
+		choice := scanner.Text()
+
+		slice := strings.Fields(choice)
+
+		for _, word := range slice {
+
+			if word == "1" || word == "2" || word == "3" || word == "4" {
+				choice = word
+				break
+			}
+		}
+
+		switch choice {
+		case "1":
+			drawFace()
+			fmt.Println("what else can i do for you?")
+		case "2":
+			drawHouse()
+			fmt.Println("what else can i do for you?")
+		case "3":
+			drawName()
+			fmt.Println("what else can i do for you?")
+		case "4":
+			fmt.Println("goodbye")
+			return
+		default:
+			fmt.Println("please enter a number between 1-3 for result and 4 for exit")
+		}
+
+		continue
+	}
+
+}
