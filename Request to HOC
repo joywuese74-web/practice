@@ -1,0 +1,38 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+
+	fmt.Println("Good day Sir, a reminder from yester's.....")
+	fmt.Println("wants more clearity?")
+	fmt.Println("type no if you are not interested")
+	for {
+		scanner.Scan()
+		input := scanner.Text()
+		input = strings.ToLower(input)
+
+		if input == "exit" {
+			fmt.Println("have a wonderful day ahead")
+			os.Exit(0)
+		}
+		link := "https://chat.whatsapp.com/HaYai18bApb5VqpQiGTL7c"
+
+		if input != "no" && input != "not interested" && input != "not now" && input != "leave me alone" {
+
+			fmt.Println("We will be delighted to have you in our  volley ball team for more encouragement and support")
+			fmt.Println("this is the link to our Whatsapp group:", link)
+			fmt.Println("looking forward to welcome you Sir.")
+			fmt.Println("that will be all for now. Type exit to close")
+			continue
+		}
+		fmt.Println("you have to reconsider")
+		fmt.Println("should i reapeat my self?")
+		continue
+	}
+}
