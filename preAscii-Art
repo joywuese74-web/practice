@@ -1,0 +1,93 @@
+//  html file
+
+<DOCTYPE! html>
+<html>
+    <head>
+        <meta charset="UTF-8"/>
+        <style>
+            
+/* Inline | http://localhost:8080/form.html */
+
+
+input {
+  margin: 10;
+}
+
+/* input { */
+input[type="submit"] {
+  align-self: center;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+        </style>
+
+    </head>
+    <body>
+        <div>
+            <form method="POST" action="/form">
+               
+                <label>Name</label><textarea name="enter input" type="text" value="text"></textarea><br>
+                <label>standard</label><input type="radio" name="banner"  value="standard">
+                <label>shadow</label><input name="banner" type="radio" value="shadow">
+                <label>thinkertoy</label><input name="banner" type="radio" value="thinkertoy"><br>
+
+                <input type="submit" value="submit">
+            
+            </form>
+        </div>
+    </body>
+</html>
+
+
+
+// main.go
+package main
+import(
+	"fmt"
+	"log"
+	"net/http"
+)
+
+func main(){
+	fileServer:= http.FileServer(http.Dir("./static"))
+	http.Handle("/", fileServer)
+	http.HandleFunc("/serve", serve)
+	http.HandleFunc("/form", formHandler)
+
+
+	fmt.Println("server is running on port :8080")
+	log.Fatal(http.ListenAndServe(":8080", nil))
+}
+
+func serve(w http.ResponseWriter, r*http.Request){
+	if r.URL.Path !="/"{
+		http.Error(w, "the path must be /", http.StatusNotFound)
+		return
+	}
+	if r.Method !="GET"{
+		http.Error(w, "method no allowed", http.StatusNotFound)
+		return
+	}
+	fmt.Fprint(w, "Hello!")
+}
+
+func formHandler(w http.ResponseWriter, r*http.Request){
+	err:= r.ParseForm()
+	if err!=nil{
+		fmt.Fprintf(w, "error occured while parsing form %v", err)
+		return
+	}
+	//fmt.Fprintf(w, "POST request successful")
+
+	name:= r.FormValue("name")
+	address:= r.FormValue("address")
+
+	fmt.Fprintf(w, "the name  of the user is  %v", name)
+	
+	fmt.Fprintf(w, "address is   %v", address)
+
+}
